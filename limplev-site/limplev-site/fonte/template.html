@@ -1,0 +1,915 @@
+<style>
+@font-face{font-family:"Baloo 2";font-style:normal;font-display:swap;font-weight:400 800;src:url({{FONT_BALOO}}) format("woff2")}
+@font-face{font-family:"Figtree";font-style:normal;font-display:swap;font-weight:300 900;src:url({{FONT_FIGTREE}}) format("woff2")}
+
+:root{
+  --blue:#1435F4;
+  --blue-deep:#0F28C8;
+  --navy:#0A1668;
+  --ink:#0D1850;
+  --muted:#4A5588;
+  --yellow:#E7EB0B;
+  --yellow-edge:#B4B800;
+  --teal:#66DACD;
+  --red:#E03426;
+  --white:#FFFFFF;
+  --cloud:#EEF2FF;
+  --line:#D5DCFA;
+  --wa:#25D366;
+  --f-display:"Baloo 2","Arial Rounded MT Bold","Nunito",ui-rounded,system-ui,sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --wrap:1180px;
+  --gutter:clamp(16px,4vw,32px);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--f-body);font-size:1.0625rem;line-height:1.6;font-weight:450;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-weight:800;line-height:1.02;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+ul,ol{margin:0;padding:0}
+section[id]{scroll-margin-top:84px}
+.wrap{width:100%;max-width:calc(var(--wrap) + var(--gutter)*2);margin-inline:auto;padding-inline:var(--gutter)}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--yellow);color:var(--navy);padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px;border-radius:12px}
+.on-light :focus-visible,.site-header :focus-visible{outline-color:var(--blue)}
+
+/* ---------- elementos da marca ---------- */
+.spk{position:absolute;pointer-events:none;fill:var(--yellow)}
+.spk.teal{fill:var(--teal)} .spk.red{fill:var(--red)} .spk.white{fill:#fff}
+@media (prefers-reduced-motion:no-preference){
+  .twinkle{animation:twinkle 3.6s ease-in-out infinite}
+  .twinkle.d2{animation-delay:1.2s} .twinkle.d3{animation-delay:2.4s}
+}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(.7) rotate(12deg);opacity:.75}}
+.stripes{position:relative;isolation:isolate;overflow:hidden}
+.stripes::before{content:"";position:absolute;inset:-60%;z-index:-1;background-image:url("{{STRIPES}}");background-size:360px 110px;transform:rotate(-16deg);opacity:var(--stripe-o,.32);pointer-events:none}
+
+.eyebrow{display:inline-flex;align-items:center;gap:.55em;font-family:var(--f-body);font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+.eyebrow svg{width:14px;height:14px;fill:currentColor}
+
+/* botões */
+.btn{--edge:rgba(0,0,0,.18);display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:54px;padding:0 1.5em;border-radius:999px;border:0;font:800 1.02rem/1 var(--f-body);letter-spacing:.005em;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 var(--edge);transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--edge)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--edge)}
+.btn-yellow{background:var(--yellow);color:var(--navy);--edge:var(--yellow-edge)}
+.btn-blue{background:var(--blue);color:#fff;--edge:var(--navy)}
+.btn-blue:hover{background:var(--blue-deep)}
+.btn-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 2px #fff;transform:translateY(-2px)}
+.btn-ghost:active{transform:translateY(0)}
+.btn-lg{min-height:60px;font-size:1.08rem;padding:0 1.8em}
+
+/* ---------- cabeçalho ---------- */
+.site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:rgba(255,255,255,.95);-webkit-backdrop-filter:saturate(1.5) blur(12px);backdrop-filter:saturate(1.5) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s,box-shadow .2s}
+.site-header.is-scrolled{border-bottom-color:var(--line);box-shadow:0 8px 24px -18px rgba(10,22,104,.5)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;height:78px}
+.brand{display:block;flex:none;border-radius:14px}
+.brand img{height:50px;width:auto}
+.nav ul{list-style:none;display:flex;align-items:center;gap:clamp(14px,2.2vw,30px)}
+.nav a{position:relative;font-weight:700;font-size:.98rem;color:var(--ink);text-decoration:none;padding:6px 0}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:4px;border-radius:4px;background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+.header-cta{min-height:46px;padding:0 1.15em;font-size:.95rem}
+.header-cta svg{width:20px;height:20px}
+.menu-btn{display:none;width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:#fff;color:var(--navy);align-items:center;justify-content:center;cursor:pointer}
+.menu-btn svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round}
+.menu-btn .i-close{display:none}
+.menu-btn[aria-expanded="true"] .i-open{display:none}
+.menu-btn[aria-expanded="true"] .i-close{display:block}
+.nav-mobile-cta{display:none}
+
+/* ---------- hero ---------- */
+.hero{position:relative;background:var(--blue);color:#fff;overflow:hidden;padding-block:clamp(36px,6vw,76px) clamp(96px,11vw,140px)}
+.hero::after{content:"";position:absolute;width:900px;height:900px;right:-340px;top:-420px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.12),rgba(255,255,255,0));pointer-events:none}
+.swoosh{position:absolute;right:-18px;top:14px;width:clamp(150px,18vw,240px);transform:scaleX(-1);pointer-events:none}
+.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.06fr .94fr;align-items:center;gap:clamp(28px,4vw,60px)}
+.hero-kicker{display:inline-flex;align-items:center;gap:.6em;padding:.5em 1em;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);font-weight:800;font-size:.78rem;letter-spacing:.13em;text-transform:uppercase}
+.hero-kicker svg{width:15px;height:15px;fill:none;stroke:var(--yellow);stroke-width:2.4}
+.hero h1{margin:.42em 0 .38em;font-size:clamp(2.6rem,5.2vw,4.4rem);line-height:.98}
+.hl{position:relative;color:var(--yellow);white-space:nowrap}
+.hl::after{content:"";position:absolute;left:2%;right:-2%;bottom:.3em;height:.24em;background:url("{{SWOOSH}}") no-repeat center/100% 100%}
+.hero .lead{font-size:clamp(1.06rem,1.45vw,1.24rem);line-height:1.55;max-width:33em;color:rgba(255,255,255,.92)}
+.hero .lead strong{color:#fff;font-weight:800}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:24px;list-style:none;font-size:.95rem;font-weight:600;color:rgba(255,255,255,.88)}
+.hero-meta li{display:flex;align-items:center;gap:.5em}
+.hero-meta svg{width:14px;height:14px;fill:var(--yellow);flex:none}
+
+.hero-visual{position:relative;width:100%;max-width:560px;aspect-ratio:1/1;margin-inline:auto}
+.sun{position:absolute;inset:9% 3% 1% 3%;border-radius:50%;background:var(--yellow);--stripe-o:.34;box-shadow:0 0 0 14px rgba(255,255,255,.07),0 0 0 30px rgba(255,255,255,.04)}
+.floor-shadow{position:absolute;left:50%;bottom:6.5%;width:72%;height:8%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(10,22,104,.4),rgba(10,22,104,0))}
+.hero-5l,.hero-2l{position:absolute;width:auto;translate:-50% 0;filter:drop-shadow(0 22px 22px rgba(8,18,90,.3))}
+.hero-5l{left:59%;bottom:9%;height:79%}
+.hero-2l{left:27%;bottom:8%;height:65%;z-index:2}
+@media (prefers-reduced-motion:no-preference){
+  .float{animation:floaty 6s ease-in-out infinite}
+  .float.d2{animation-delay:-3s}
+  .chip{animation:floaty-sm 7s ease-in-out infinite}
+  .chip-2{animation-delay:-2.3s} .chip-3{animation-delay:-4.6s}
+}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes floaty-sm{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* bolhas de sabão */
+.bub{position:absolute;bottom:-70px;z-index:0;width:var(--s,40px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.7),rgba(255,255,255,.12) 30%,rgba(255,255,255,0) 58%),radial-gradient(circle at 70% 75%,rgba(102,218,205,.35),rgba(102,218,205,0) 45%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);pointer-events:none;opacity:0}
+@media (prefers-reduced-motion:no-preference){.bub{animation:rise var(--t,13s) linear infinite;animation-delay:var(--d,0s)}}
+@keyframes rise{0%{transform:translate(0,0) scale(.7);opacity:0}8%{opacity:1}50%{transform:translate(var(--sx,20px),-380px) scale(1)}88%{opacity:.85}100%{transform:translate(0,-780px) scale(1.08);opacity:0}}
+.chip{position:absolute;display:inline-flex;align-items:center;gap:.55em;padding:.45em 1em .45em .45em;border-radius:999px;background:#fff;color:var(--navy);font:800 clamp(.86rem,1.2vw,1rem)/1 var(--f-body);box-shadow:0 12px 28px -12px rgba(5,14,80,.55)}
+.chip i{display:grid;place-items:center;width:2.1em;height:2.1em;border-radius:50%;background:var(--blue)}
+.chip i svg{width:62%;height:62%;stroke:#fff;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.chip-1{left:-1%;top:22%}
+.chip-2{right:-3%;top:47%}
+.chip-3{right:1%;bottom:12%}
+.size-badge{position:absolute;right:6%;top:6%;width:clamp(88px,10vw,112px);aspect-ratio:1;border-radius:50%;background:var(--red);color:#fff;display:grid;place-content:center;text-align:center;transform:rotate(-10deg);box-shadow:0 12px 24px -10px rgba(80,0,0,.5);font-family:var(--f-display);line-height:.9}
+.size-badge b{font-size:clamp(1.2rem,1.8vw,1.5rem);font-weight:800;letter-spacing:0;word-spacing:.12em}
+.size-badge span{font-family:var(--f-body);font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-top:.4em;opacity:.95}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(40px,6vw,80px);pointer-events:none}
+
+/* ---------- produto ---------- */
+.section{position:relative;padding-block:clamp(64px,9vw,116px)}
+.product-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:clamp(36px,5.5vw,84px);align-items:center}
+.product-visual{position:relative;width:100%;max-width:500px;aspect-ratio:1/1.08;margin-inline:auto}
+.blob{position:absolute;inset:7% 3% 3% 3%;background:var(--blue);border-radius:62% 38% 55% 45%/47% 58% 42% 53%;--stripe-o:.08}
+.stage-img{position:absolute;left:50%;bottom:7%;width:auto;translate:-50% 0;filter:drop-shadow(0 26px 24px rgba(8,18,90,.35));transition:opacity .45s ease}
+.stage-img[data-size="5"]{height:84%}
+.stage-img[data-size="2"]{height:84%}
+#c3d{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s ease;touch-action:pan-y;cursor:grab;border-radius:0;outline-offset:-6px}
+#c3d:active{cursor:grabbing}
+.is-3d #c3d{opacity:1}
+.is-3d .stage-img{opacity:0;pointer-events:none}
+.stage-hint{position:absolute;left:3%;top:1%;display:none;align-items:center;gap:.5em;background:var(--navy);color:#fff;font-size:.8rem;font-weight:800;padding:.5em .95em;border-radius:999px;box-shadow:0 8px 20px -10px rgba(10,22,104,.6)}
+.stage-hint svg{width:16px;height:16px;stroke:var(--yellow);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.is-3d .stage-hint{display:inline-flex}
+@media (prefers-reduced-motion:no-preference){.stage-hint svg{animation:spin 2.8s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.photo-note{position:absolute;left:3%;bottom:0;background:#fff;color:var(--muted);font-size:.8rem;font-weight:700;padding:.5em .95em;border-radius:999px;box-shadow:0 8px 20px -10px rgba(10,22,104,.45)}
+.product-name{display:flex;flex-wrap:wrap;align-items:center;gap:.25em .35em;margin:.35em 0 .4em;font-size:clamp(2.5rem,4.6vw,3.8rem);color:var(--blue)}
+.badge-3em1{position:relative;display:inline-flex;align-items:center;padding:.02em .45em .0em;border-radius:999px;background:var(--blue);color:#fff;font-size:.62em;line-height:1.35;transform:rotate(-4deg);box-shadow:0 5px 0 var(--navy)}
+.badge-3em1 svg{position:absolute;right:-.35em;top:-.35em;width:.62em;height:.62em;fill:var(--yellow)}
+.product-lead{font-size:clamp(1.08rem,1.4vw,1.2rem);color:var(--muted);max-width:32em}
+.label-sm{display:block;margin:28px 0 12px;font-weight:800;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink)}
+.uses{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.uses li{display:inline-flex;align-items:center;gap:.5em;padding:.5em 1em .5em .5em;border-radius:999px;background:var(--cloud);color:var(--navy);font-weight:800}
+.uses i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--blue)}
+.uses i svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;list-style:none;margin-top:4px}
+.benefits li{display:flex;align-items:flex-start;gap:.65em;font-weight:700;color:var(--ink);line-height:1.35}
+.benefits svg{width:20px;height:20px;flex:none;margin-top:.05em;fill:var(--yellow);stroke:var(--navy);stroke-width:1.6;stroke-linejoin:round}
+.sizes{border:0;margin:28px 0 0;padding:0;min-width:0}
+.sizes legend.label-sm{padding:0;margin:0 0 12px}
+.size-opts{display:flex;flex-wrap:wrap;gap:12px}
+.size-opt{position:relative}
+.size-opt input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.size-opt label{display:flex;align-items:center;gap:14px;min-width:176px;padding:10px 20px 10px 12px;border-radius:22px;border:2px solid var(--line);background:#fff;color:var(--navy);cursor:pointer;transition:border-color .18s,background-color .18s,color .18s,transform .18s}
+.size-opt label b{font-family:var(--f-display);font-weight:800;font-size:2rem;line-height:1}
+.size-opt label .sz{display:flex;align-items:baseline;gap:.3em;font-weight:700;font-size:.95rem}
+.size-opt label img{height:60px;width:auto;flex:none;filter:drop-shadow(0 4px 5px rgba(8,18,90,.25));transition:transform .25s ease}
+.size-opt input:checked + label img{transform:scale(1.08) rotate(-4deg)}
+.size-opt label:hover{border-color:var(--blue);transform:translateY(-2px)}
+.size-opt input:checked + label{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 5px 0 var(--navy)}
+.size-opt input:focus-visible + label{outline:3px solid var(--blue);outline-offset:3px}
+.buy{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:28px}
+.buy small{font-size:.88rem;color:var(--muted);max-width:22em;line-height:1.45}
+
+/* ---------- aplicações ---------- */
+.apps{background:var(--cloud)}
+.wave-top{position:absolute;left:0;right:0;top:-1px;width:100%;height:clamp(36px,5vw,70px);pointer-events:none}
+.section-head{display:grid;grid-template-columns:1fr 1fr;gap:18px 56px;align-items:end;margin-bottom:clamp(40px,6vw,64px)}
+.section-head h2{font-size:clamp(2.1rem,3.9vw,3.2rem);color:var(--navy);margin-top:.35em}
+.section-head p{color:var(--muted);font-size:1.1rem;max-width:30em}
+.apps-list{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(28px,4vw,48px);list-style:none;position:relative}
+.app{text-align:center;display:flex;flex-direction:column;align-items:center}
+.medal{position:relative;width:clamp(128px,14vw,156px);aspect-ratio:1;border-radius:50%;background:var(--blue);display:grid;place-items:center;margin-bottom:22px;box-shadow:inset 0 -9px 0 rgba(0,0,0,.14),0 18px 34px -18px rgba(10,22,104,.7);transition:transform .3s ease}
+.medal::before{content:"";position:absolute;inset:-11px;border-radius:50%;border:2px dashed rgba(20,53,244,.35)}
+.medal svg.ico{width:58%;height:58%;stroke:#fff;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.medal .spk{width:26px;height:26px;right:4px;top:2px}
+.app:hover .medal{transform:translateY(-4px) rotate(-3deg)}
+.app h3{font-size:1.75rem;color:var(--navy)}
+.app p{margin-top:8px;color:var(--muted);max-width:25ch}
+
+.howto{margin-top:clamp(56px,7vw,84px);display:grid;grid-template-columns:auto 1fr;gap:18px 40px;align-items:center;padding:30px clamp(24px,4vw,48px);border-radius:999px;background:var(--navy);color:#fff}
+.howto h3{font-size:1.9rem;color:var(--yellow);line-height:1}
+.howto h3 small{display:block;margin-top:6px;font-family:var(--f-body);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 28px;list-style:none;counter-reset:s}
+.steps li{display:flex;align-items:center;gap:14px;counter-increment:s;line-height:1.35}
+.steps li::before{content:counter(s);flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--yellow);color:var(--navy);font:800 1.45rem/1 var(--f-display);padding-top:.12em}
+.steps b{display:block;font-weight:800;font-size:1.02rem}
+.steps span{font-size:.92rem;color:rgba(255,255,255,.78)}
+.howto-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;margin-top:22px;padding-inline:clamp(8px,3vw,40px)}
+.howto-foot p{font-size:.92rem;color:var(--muted)}
+.link-cta{display:inline-flex;align-items:center;gap:.5em;font-weight:800;color:var(--blue);text-decoration:none;border-bottom:3px solid var(--yellow);padding-bottom:2px}
+.link-cta svg{width:18px;height:18px}
+.link-cta:hover{color:var(--navy)}
+
+/* ---------- antes e depois ---------- */
+.results{background:var(--blue);color:#fff;overflow:hidden}
+.results .eyebrow{color:var(--yellow)}
+.results .section-head h2{color:#fff}
+.results .section-head p{color:rgba(255,255,255,.88)}
+.results h2 .y{color:var(--yellow)}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(14px,2.4vw,28px);max-width:1040px;margin-inline:auto}
+.ba figure{position:relative;margin:0;border-radius:38px;overflow:hidden;background:var(--navy);box-shadow:0 34px 60px -30px rgba(0,0,0,.6)}
+.ba figure img{width:100%;height:auto;aspect-ratio:472/515;object-fit:cover;transition:transform .6s ease}
+.ba figure:hover img{transform:scale(1.03)}
+.ba .after{transform:translateY(-22px)}
+.ba-tag{position:absolute;left:16px;top:16px;padding:.32em .95em .22em;border-radius:999px;font:800 1.15rem/1.1 var(--f-display);letter-spacing:.06em;text-transform:uppercase}
+.before .ba-tag{background:rgba(10,22,104,.82);color:#fff}
+.after .ba-tag{background:var(--yellow);color:var(--navy)}
+.ba-mid{position:relative;display:grid;place-items:center;width:clamp(70px,8vw,92px);aspect-ratio:1;border-radius:50%;background:var(--yellow);color:var(--navy);box-shadow:0 0 0 10px rgba(255,255,255,.12)}
+.ba-mid svg.arr{width:44%;height:44%;stroke:currentColor;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ba-mid .spk{width:24px;height:24px;right:-8px;top:-8px;fill:#fff}
+.results-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 28px;max-width:1040px;margin:clamp(36px,5vw,56px) auto 0}
+.results-foot p{font-size:.95rem;color:rgba(255,255,255,.8);max-width:34em}
+
+/* ---------- sobre ---------- */
+.about{background:var(--yellow);color:var(--navy);--stripe-o:.3}
+.about-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(36px,6vw,90px);align-items:center}
+.about-logo{position:relative;max-width:480px;margin-inline:auto;padding:8% 4%}
+.about-logo img{width:100%;height:auto;filter:drop-shadow(0 18px 24px rgba(10,22,104,.22))}
+.about-logo .spk{width:34px;height:34px}
+.about .eyebrow{color:var(--navy)}
+.about h2{font-size:clamp(2.1rem,3.9vw,3.2rem);margin:.35em 0 .5em}
+.about p{font-size:1.1rem;max-width:34em;color:#1B2466}
+.about p + p{margin-top:14px}
+.facts{list-style:none;display:grid;gap:14px;margin-top:30px}
+.facts li{display:flex;align-items:center;gap:14px;font-weight:700;line-height:1.35}
+.facts i{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;background:var(--navy)}
+.facts i svg{width:22px;height:22px;stroke:var(--yellow);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- contato ---------- */
+.contact-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(36px,6vw,90px);align-items:start}
+.contact h2{font-size:clamp(2.3rem,4.4vw,3.6rem);color:var(--navy);margin:.35em 0 .4em}
+.contact .intro{font-size:1.12rem;color:var(--muted);max-width:30em}
+.big-number{display:inline-block;margin:26px 0 22px;font:800 clamp(2rem,4vw,2.9rem)/1 var(--f-display);color:var(--blue);text-decoration:none;letter-spacing:-.01em}
+.big-number:hover{color:var(--navy)}
+.big-number small{display:block;font:800 .78rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.info{list-style:none;border-top:2px solid var(--line)}
+.info li{display:flex;align-items:center;gap:16px;padding:20px 0;border-bottom:2px solid var(--line)}
+.info i{display:grid;place-items:center;flex:none;width:52px;height:52px;border-radius:50%;background:var(--cloud);color:var(--blue)}
+.info i svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.info i svg.fill{fill:currentColor;stroke:none}
+.info .k{display:block;font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.info a,.info address{font-style:normal;font-weight:800;font-size:1.08rem;color:var(--navy);text-decoration:none;overflow-wrap:anywhere}
+.info a:hover{color:var(--blue);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.info .map{display:inline-flex;align-items:center;gap:.35em;margin-top:4px;font-size:.92rem;color:var(--blue)}
+.info .map svg{width:15px;height:15px}
+
+/* ---------- rodapé ---------- */
+.footer{position:relative;background:var(--navy);color:rgba(255,255,255,.86);padding-block:clamp(56px,7vw,80px) 28px;overflow:hidden}
+.footer-grid{display:grid;grid-template-columns:1.25fr .8fr 1.2fr auto;gap:36px 48px;align-items:start}
+.footer-brand img{width:150px;height:auto}
+.footer-brand p{margin-top:16px;max-width:22em;font-size:.98rem}
+.footer h3{font:800 .78rem/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);margin-bottom:16px}
+.footer ul{list-style:none;display:grid;gap:10px}
+.footer a{text-decoration:none;font-weight:600}
+.footer a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.footer address{font-style:normal}
+.footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:48px;padding-top:22px;border-top:1px solid rgba(255,255,255,.14);font-size:.88rem;color:rgba(255,255,255,.66)}
+
+/* ---------- WhatsApp flutuante ---------- */
+.wa-float{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;align-items:center;gap:10px;text-decoration:none}
+.wa-float .bubble{padding:.55em 1em;border-radius:999px;background:#fff;color:var(--navy);font-weight:800;font-size:.9rem;box-shadow:0 10px 24px -10px rgba(10,22,104,.5);opacity:0;transform:translateX(8px);transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap}
+.wa-float:hover .bubble,.wa-float:focus-visible .bubble{opacity:1;transform:none}
+.wa-float .dot{position:relative;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:var(--wa);color:#fff;box-shadow:0 12px 26px -8px rgba(0,80,30,.55),0 0 0 4px #fff;transition:transform .2s}
+.wa-float:hover .dot{transform:scale(1.06)}
+.wa-float .dot svg{width:32px;height:32px;fill:currentColor}
+@media (prefers-reduced-motion:no-preference){.wa-float .dot::after{content:"";position:absolute;inset:0;border-radius:50%;animation:pulse 2.8s ease-out infinite}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.55)}70%,100%{box-shadow:0 0 0 20px rgba(37,211,102,0)}}
+
+/* ---------- faixa corrida ---------- */
+.ribbon-wrap{position:relative;z-index:3;overflow:hidden;margin-top:-54px;padding-block:14px 10px}
+.ribbon{background:var(--yellow);transform:rotate(-2deg);margin-inline:-30px;box-shadow:0 12px 26px -16px rgba(10,22,104,.55)}
+.ribbon-track{display:flex;width:max-content}
+@media (prefers-reduced-motion:no-preference){.ribbon-track{animation:marquee 34s linear infinite}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.ribbon-track span{display:flex;align-items:center;gap:22px;padding:13px 22px 10px 0;font:800 1.18rem/1 var(--f-display);text-transform:uppercase;letter-spacing:.05em;color:var(--navy);white-space:nowrap}
+.ribbon-track svg{width:18px;height:18px;fill:var(--blue);flex:none}
+.ribbon-wrap + .section{padding-top:clamp(48px,6vw,80px)}
+
+/* ---------- revelar ao rolar (parte de um estado visível) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js .rv{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .js .rv.pre{transform:translateY(26px)}
+  .js .ba .after.rv.pre{transform:translateY(0)}
+}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1020px){
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:920px){
+  .menu-btn{display:inline-flex}
+  .header-cta{display:none}
+  .js .nav{position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 24px 40px -24px rgba(10,22,104,.45);padding:8px var(--gutter) 22px;display:none}
+  .js .nav.open{display:block}
+  .nav ul{flex-direction:column;align-items:stretch;gap:0}
+  .nav li a{display:block;padding:15px 2px;font-size:1.1rem;border-bottom:1px solid var(--line)}
+  .nav li a::after{display:none}
+  .nav-mobile-cta{display:flex;margin-top:18px;width:100%}
+  html:not(.js) .nav{display:block;width:100%}
+  html:not(.js) .header-inner{height:auto;flex-wrap:wrap;padding-block:12px}
+  .hero-grid,.product-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .hero-visual{max-width:470px}
+  .section-head{grid-template-columns:1fr;align-items:start}
+  .howto{grid-template-columns:1fr;border-radius:36px;padding:30px 26px}
+  .steps{grid-template-columns:1fr}
+  .product-visual{max-width:340px}
+  .about-logo{max-width:380px;order:2}
+}
+@media (max-width:680px){
+  body{font-size:1rem}
+  .header-inner{height:68px}
+  .brand img{height:42px}
+  .apps-list{grid-template-columns:1fr;gap:44px}
+  .ba{grid-template-columns:1fr;max-width:460px}
+  .ba .after{transform:none}
+  .ba-mid{margin:-6px auto;transform:rotate(90deg);z-index:1}
+  .ba-mid .spk{display:none}
+  .benefits{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .hero-ctas .btn{flex:1 1 100%}
+  .buy .btn{flex:1 1 100%}
+  .size-opt{flex:1 1 0}
+  .size-opt label{min-width:0;justify-content:center}
+  .chip-2{right:-1%}
+  .wa-float .bubble{display:none}
+  .swoosh{display:none}
+  .wa-float .dot{width:58px;height:58px}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 1.5c.9 5.9 4.6 9.6 10.5 10.5-5.9.9-9.6 4.6-10.5 10.5C11.1 16.6 7.4 12.9 1.5 12 7.4 11.1 11.1 7.4 12 1.5Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35m-5.42 7.4h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41Z"/></symbol>
+  <symbol id="i-pisos" viewBox="0 0 64 64"><path d="M22 20h20l12 26H10Z"/><path d="M28.7 20 25.4 46M35.3 20l3.3 26M17.6 29.5h28.8M14.5 37h35"/></symbol>
+  <symbol id="i-pedras" viewBox="0 0 64 64"><path d="M10 29l10-11 11 4-2 11-13 4Z"/><path d="M36 20l11-4 7 10-7 8-11-2Z"/><path d="M19 45l11-6 11 2-2 10-15 2Z"/><path d="M45 39l9-2 2 10-8 5-4-4Z"/></symbol>
+  <symbol id="i-telhados" viewBox="0 0 64 64"><path d="M7 34 32 13l25 21"/><path d="M15 29.5q3 3.2 6 0t6 0 6 0 6 0 6 0 6 0"/><path d="M21.5 23.5q3 3 5.5 0t5.5 0 5.5 0 5 0"/><path d="M15 36v15h34V36"/><path d="M28 51v-9h8v9"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21.5s-7.2-6.3-7.2-11.8a7.2 7.2 0 0 1 14.4 0c0 5.5-7.2 11.8-7.2 11.8Z"/><circle cx="12" cy="9.7" r="2.6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3.5"/><path d="m4.5 7.5 7.5 5.6 7.5-5.6"/></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.2-4.1A8.5 8.5 0 1 1 20.5 12Z"/><path d="M8.5 11h7M8.5 14.5h4.5"/></symbol>
+  <symbol id="i-bucket" viewBox="0 0 24 24"><path d="M4.5 8.5h15l-1.6 11a2 2 0 0 1-2 1.7H8.1a2 2 0 0 1-2-1.7Z"/><path d="M7 8.5a5 5 0 0 1 10 0"/><path d="M9.5 13.5c1.6 1 3.4 1 5 0"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5 11 13"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+</svg>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="site-header" id="topo">
+  <div class="wrap header-inner">
+    <a class="brand" href="#inicio" aria-label="LIMPLEV — voltar ao início">
+      <img src="{{LOGO_SM}}" width="320" height="156" alt="LIMPLEV">
+    </a>
+    <nav class="nav" id="menu" aria-label="Menu principal">
+      <ul>
+        <li><a href="#produto">Produto</a></li>
+        <li><a href="#aplicacoes">Aplicações</a></li>
+        <li><a href="#antes-e-depois">Antes e depois</a></li>
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+      <a class="btn btn-blue nav-mobile-cta" href="{{WA|Olá! Gostaria de saber mais sobre os produtos LIMPLEV.}}" target="_blank" rel="noopener">
+        <svg aria-hidden="true" style="fill:currentColor"><use href="#i-wa"/></svg>Pedir pelo WhatsApp
+      </a>
+    </nav>
+    <a class="btn btn-yellow header-cta" href="{{WA|Olá! Gostaria de saber mais sobre os produtos LIMPLEV.}}" target="_blank" rel="noopener">
+      <svg aria-hidden="true" style="fill:currentColor"><use href="#i-wa"/></svg>Pedir pelo WhatsApp
+    </a>
+    <button class="menu-btn" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+      <svg class="i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- HERO -->
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <svg class="swoosh" viewBox="0 0 260 130" aria-hidden="true">
+    <path d="M14 70 110 34" stroke="#66DACD" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <path d="M30 112 236 40" stroke="#E7EB0B" stroke-width="20" stroke-linecap="round" fill="none"/>
+    <use href="#i-spark" x="126" y="4" width="30" height="30" fill="#E03426"/>
+  </svg>
+  <span class="bub" style="--s:34px;left:8%;--t:14s;--d:-2s" aria-hidden="true"></span>
+  <span class="bub" style="--s:18px;left:22%;--t:11s;--d:-7s;--sx:-16px" aria-hidden="true"></span>
+  <span class="bub" style="--s:52px;left:41%;--t:17s;--d:-11s" aria-hidden="true"></span>
+  <span class="bub" style="--s:24px;left:55%;--t:12s;--d:-4s;--sx:-22px" aria-hidden="true"></span>
+  <span class="bub" style="--s:40px;left:72%;--t:15s;--d:-9s" aria-hidden="true"></span>
+  <span class="bub" style="--s:16px;left:86%;--t:10s;--d:-1s;--sx:-12px" aria-hidden="true"></span>
+  <span class="bub" style="--s:28px;left:94%;--t:13s;--d:-6s" aria-hidden="true"></span>
+  <svg class="spk white twinkle" style="width:18px;height:18px;left:47%;top:13%" aria-hidden="true"><use href="#i-spark"/></svg>
+  <svg class="spk twinkle d2" style="width:14px;height:14px;left:6%;bottom:22%" aria-hidden="true"><use href="#i-spark"/></svg>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="hero-kicker">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg>
+        Produtos de limpeza · Ourinhos/SP
+      </span>
+      <h1 id="hero-title">Limpeza <span class="hl">eficiente</span> para todos os momentos.</h1>
+      <p class="lead">Conheça o <strong>LIMPLEV 3 em 1</strong>: um só produto para limpar pisos, pedras e telhados. Disponível em embalagens de 2 e 5 litros, com pedido direto pelo WhatsApp.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-yellow btn-lg" href="{{WA|Olá! Gostaria de saber mais sobre os produtos LIMPLEV.}}" target="_blank" rel="noopener">
+          <svg aria-hidden="true" style="fill:currentColor"><use href="#i-wa"/></svg>Pedir pelo WhatsApp
+        </a>
+        <a class="btn btn-ghost btn-lg" href="#produto">Conhecer o produto</a>
+      </div>
+      <ul class="hero-meta">
+        <li><svg aria-hidden="true"><use href="#i-spark"/></svg>Remove a sujeira pesada</li>
+        <li><svg aria-hidden="true"><use href="#i-spark"/></svg>Fácil de usar</li>
+        <li><svg aria-hidden="true"><use href="#i-spark"/></svg>WhatsApp (14) 99757-1844</li>
+      </ul>
+    </div>
+
+    <div class="hero-visual">
+      <div class="sun stripes" aria-hidden="true"></div>
+      <div class="floor-shadow" aria-hidden="true"></div>
+      <img class="hero-5l float" src="{{GALAO}}" width="507" height="769" fetchpriority="high" decoding="async" alt="Galão LIMPLEV de 5 litros, com rótulo amarelo e azul">
+      <img class="hero-2l float d2" src="{{GALAO2L}}" width="565" height="1400" decoding="async" alt="Frasco LIMPLEV 3 em 1 de 2 litros">
+      <span class="chip chip-1"><i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-pisos"/></svg></i>Pisos</span>
+      <span class="chip chip-2"><i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-pedras"/></svg></i>Pedras</span>
+      <span class="chip chip-3"><i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-telhados"/></svg></i>Telhados</span>
+      <div class="size-badge" aria-label="Embalagens de 2 e 5 litros"><b>2 L e 5 L</b><span>embalagens</span></div>
+      <svg class="spk white twinkle d3" style="width:26px;height:26px;left:14%;top:8%" aria-hidden="true"><use href="#i-spark"/></svg>
+      <svg class="spk teal twinkle" style="width:20px;height:20px;right:12%;bottom:30%" aria-hidden="true"><use href="#i-spark"/></svg>
+    </div>
+  </div>
+
+  <svg class="wave" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFFFFF" d="M0 52C220 8 470 4 720 34s520 50 720 6v40H0Z"/></svg>
+</section>
+
+<div class="ribbon-wrap" aria-hidden="true">
+  <div class="ribbon"><div class="ribbon-track"><span>Limpa pisos<svg aria-hidden="true"><use href="#i-spark"/></svg>Limpa pedras<svg aria-hidden="true"><use href="#i-spark"/></svg>Limpa telhados<svg aria-hidden="true"><use href="#i-spark"/></svg>Embalagens de 2 L e 5 L<svg aria-hidden="true"><use href="#i-spark"/></svg>Peça pelo WhatsApp<svg aria-hidden="true"><use href="#i-spark"/></svg>Ourinhos/SP<svg aria-hidden="true"><use href="#i-spark"/></svg></span><span>Limpa pisos<svg aria-hidden="true"><use href="#i-spark"/></svg>Limpa pedras<svg aria-hidden="true"><use href="#i-spark"/></svg>Limpa telhados<svg aria-hidden="true"><use href="#i-spark"/></svg>Embalagens de 2 L e 5 L<svg aria-hidden="true"><use href="#i-spark"/></svg>Peça pelo WhatsApp<svg aria-hidden="true"><use href="#i-spark"/></svg>Ourinhos/SP<svg aria-hidden="true"><use href="#i-spark"/></svg></span></div></div>
+</div>
+
+<!-- PRODUTO -->
+<section class="section on-light" id="produto" aria-labelledby="produto-title">
+  <div class="wrap product-grid">
+    <div class="product-visual rv" id="stage">
+      <div class="blob stripes" aria-hidden="true"></div>
+      <img class="stage-img" data-size="2" data-from=".hero-2l" width="565" height="1400" loading="lazy" decoding="async" alt="Frasco LIMPLEV 3 em 1 de 2 litros" hidden>
+      <img class="stage-img" data-size="5" data-from=".hero-5l" width="507" height="769" loading="lazy" decoding="async" alt="Galão LIMPLEV de 5 litros">
+      <canvas id="c3d" tabindex="0" role="img" aria-label="Embalagem LIMPLEV em 3D. Arraste ou use as setas para girar."></canvas>
+      <svg class="spk twinkle" style="width:34px;height:34px;right:8%;top:10%" aria-hidden="true"><use href="#i-spark"/></svg>
+      <svg class="spk teal twinkle d2" style="width:22px;height:22px;left:8%;top:28%" aria-hidden="true"><use href="#i-spark"/></svg>
+      <svg class="spk red twinkle d3" style="width:16px;height:16px;right:14%;bottom:26%" aria-hidden="true"><use href="#i-spark"/></svg>
+      <span class="photo-note" id="photo-note">Na foto: embalagem de 5 litros</span>
+      <span class="stage-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg>Arraste para girar 360°</span>
+    </div>
+
+    <div class="product-info rv">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#i-spark"/></svg>O produto</span>
+      <h2 class="product-name" id="produto-title">LIMPLEV <span class="badge-3em1">3 em 1<svg aria-hidden="true"><use href="#i-spark"/></svg></span></h2>
+      <p class="product-lead">Um limpador para resolver a sujeira pesada sem complicação. O mesmo produto serve para pisos, pedras e telhados, no frasco de 2 litros ou no galão de 5 litros.</p>
+
+      <span class="label-sm">Indicado para</span>
+      <ul class="uses">
+        <li><i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-pisos"/></svg></i>Pisos</li>
+        <li><i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-pedras"/></svg></i>Pedras</li>
+        <li><i><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#i-telhados"/></svg></i>Telhados</li>
+      </ul>
+
+      <span class="label-sm">Vantagens</span>
+      <ul class="benefits">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg>Fácil de usar</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg>Remove a sujeira pesada</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg>Resultado rápido e prático</li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-spark"/></svg>Revitaliza o seu piso</li>
+      </ul>
+
+      <fieldset class="sizes">
+        <legend class="label-sm">Escolha a embalagem</legend>
+        <div class="size-opts">
+          <div class="size-opt">
+            <input type="radio" name="embalagem" id="emb-2" value="2 litros">
+            <label for="emb-2"><img src="{{THUMB2}}" width="48" height="120" alt="" loading="lazy" decoding="async"><span class="sz"><b>2</b>litros</span></label>
+          </div>
+          <div class="size-opt">
+            <input type="radio" name="embalagem" id="emb-5" value="5 litros" checked>
+            <label for="emb-5"><img src="{{THUMB5}}" width="79" height="120" alt="" loading="lazy" decoding="async"><span class="sz"><b>5</b>litros</span></label>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="buy">
+        <a class="btn btn-blue btn-lg" id="cta-produto" href="{{WA|Olá! Tenho interesse no LIMPLEV 3 em 1 na embalagem de 5 litros. Pode me passar mais informações?}}" target="_blank" rel="noopener">
+          <svg aria-hidden="true" style="fill:currentColor"><use href="#i-wa"/></svg>Tenho interesse
+        </a>
+        <small id="cta-hint">Abre o WhatsApp da LIMPLEV com a embalagem de <b>5 litros</b> já na mensagem.</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APLICAÇÕES -->
+<section class="section apps on-light" id="aplicacoes" aria-labelledby="apps-title">
+  <svg class="wave-top" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#FFFFFF" d="M0 0h1440v22c-240 40-480 44-720 18S240 4 0 34Z"/></svg>
+  <div class="wrap">
+    <div class="section-head rv">
+      <div>
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#i-spark"/></svg>Aplicações</span>
+        <h2 id="apps-title">Um produto, três aplicações.</h2>
+      </div>
+      <p>Do chão da casa ao telhado: com o LIMPLEV 3 em 1 você usa uma única embalagem para limpar superfícies diferentes.</p>
+    </div>
+
+    <ul class="apps-list">
+      <li class="app rv">
+        <div class="medal"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-pisos"/></svg><svg class="spk twinkle" aria-hidden="true"><use href="#i-spark"/></svg></div>
+        <h3>Pisos</h3>
+        <p>Para a limpeza dos pisos, da faxina do dia a dia à sujeira mais pesada.</p>
+      </li>
+      <li class="app rv">
+        <div class="medal"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-pedras"/></svg><svg class="spk twinkle d2" aria-hidden="true"><use href="#i-spark"/></svg></div>
+        <h3>Pedras</h3>
+        <p>Para pedras de quintais, calçadas e áreas externas com sujeira acumulada.</p>
+      </li>
+      <li class="app rv">
+        <div class="medal"><svg class="ico" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-telhados"/></svg><svg class="spk twinkle d3" aria-hidden="true"><use href="#i-spark"/></svg></div>
+        <h3>Telhados</h3>
+        <p>Também indicado para a limpeza de telhados, com o mesmo produto.</p>
+      </li>
+    </ul>
+
+    <div class="howto rv">
+      <h3>Como usar<small>Conforme o rótulo</small></h3>
+      <ol class="steps">
+        <li><div><b>Aplique</b><span>direto sobre a superfície</span></div></li>
+        <li><div><b>Aguarde</b><span>alguns segundos</span></div></li>
+        <li><div><b>Esfregue e enxágue</b><span>esfregue levemente e enxágue</span></div></li>
+      </ol>
+    </div>
+    <div class="howto-foot">
+      <p>Leia sempre o rótulo antes de usar. Mantenha fora do alcance de crianças.</p>
+      <a class="link-cta" href="{{WA|Olá! Tenho uma dúvida sobre como usar o LIMPLEV 3 em 1.}}" target="_blank" rel="noopener">
+        Tirar dúvidas pelo WhatsApp<svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ANTES E DEPOIS -->
+<section class="section results" id="antes-e-depois" aria-labelledby="ba-title">
+  <svg class="wave-top" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path fill="#EEF2FF" d="M0 0h1440v30c-260-34-520-30-760 2S220 58 0 22Z"/></svg>
+  <svg class="spk twinkle" style="width:22px;height:22px;right:7%;top:22%" aria-hidden="true"><use href="#i-spark"/></svg>
+  <svg class="spk teal twinkle d2" style="width:16px;height:16px;left:4%;top:56%" aria-hidden="true"><use href="#i-spark"/></svg>
+  <div class="wrap">
+    <div class="section-head rv">
+      <div>
+        <span class="eyebrow"><svg aria-hidden="true"><use href="#i-spark"/></svg>Antes e depois</span>
+        <h2 id="ba-title">O antes você conhece. <span class="y">O depois é com a LIMPLEV.</span></h2>
+      </div>
+      <p>Limpeza e revitalização de pisos e pedras, com um resultado que transforma o ambiente.</p>
+    </div>
+
+    <div class="ba">
+      <figure class="before rv">
+        <img src="{{ANTES}}" width="472" height="515" loading="lazy" decoding="async" alt="Antes: caminho de pedras com sujeira acumulada e manchas avermelhadas">
+        <figcaption class="ba-tag">Antes</figcaption>
+      </figure>
+      <div class="ba-mid" aria-hidden="true">
+        <svg class="arr" viewBox="0 0 24 24"><use href="#i-arrow"/></svg>
+        <svg class="spk" aria-hidden="true"><use href="#i-spark"/></svg>
+      </div>
+      <figure class="after rv">
+        <img src="{{DEPOIS}}" width="471" height="515" loading="lazy" decoding="async" alt="Depois: piso de pedras claro e limpo em área de piscina">
+        <figcaption class="ba-tag">Depois</figcaption>
+      </figure>
+    </div>
+
+    <div class="results-foot">
+      <p>Quer esse resultado no seu piso? Fale com a LIMPLEV e tire suas dúvidas sobre o produto.</p>
+      <a class="btn btn-yellow btn-lg" href="{{WA|Olá! Vi o antes e depois no site e gostaria de saber mais sobre o LIMPLEV 3 em 1.}}" target="_blank" rel="noopener">
+        <svg aria-hidden="true" style="fill:currentColor"><use href="#i-wa"/></svg>Quero esse resultado
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section class="section about stripes" id="sobre" aria-labelledby="sobre-title">
+  <div class="wrap about-grid">
+    <div class="about-logo rv">
+      <img src="{{LOGO}}" width="640" height="311" loading="lazy" decoding="async" alt="Logo LIMPLEV">
+      <svg class="spk white twinkle" style="left:2%;top:10%" aria-hidden="true"><use href="#i-spark"/></svg>
+      <svg class="spk red twinkle d2" style="width:20px;height:20px;right:6%;bottom:12%" aria-hidden="true"><use href="#i-spark"/></svg>
+    </div>
+    <div class="rv">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#i-spark"/></svg>Sobre a LIMPLEV</span>
+      <h2 id="sobre-title">Uma marca de Ourinhos para facilitar a sua limpeza.</h2>
+      <p>A LIMPLEV é uma empresa de produtos de limpeza localizada em Ourinhos, no interior de São Paulo. Nosso compromisso é oferecer produtos práticos e eficientes, que deixam a limpeza mais simples, do dia a dia às faxinas mais pesadas.</p>
+      <p>Gostamos de conversar direto com quem usa: tire dúvidas, peça orientações e faça seu pedido pelo WhatsApp.</p>
+      <ul class="facts">
+        <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg></i>Rua Bernardino Landulfo, 415 — Vila Vilar, Ourinhos/SP</li>
+        <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chat"/></svg></i>Atendimento próximo, direto pelo WhatsApp</li>
+        <li><i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bucket"/></svg></i>Produtos pensados para a sujeira pesada</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section class="section contact on-light" id="contato" aria-labelledby="contato-title">
+  <div class="wrap contact-grid">
+    <div class="rv">
+      <span class="eyebrow"><svg aria-hidden="true"><use href="#i-spark"/></svg>Contato</span>
+      <h2 id="contato-title">Fale com a LIMPLEV.</h2>
+      <p class="intro">Quer saber mais sobre o produto, tirar uma dúvida ou fazer seu pedido? Chame a gente no WhatsApp.</p>
+      <a class="big-number" href="{{WA|Olá! Gostaria de saber mais sobre os produtos LIMPLEV.}}" target="_blank" rel="noopener"><small>WhatsApp comercial</small>(14) 99757-1844</a>
+      <div>
+        <a class="btn btn-blue btn-lg" href="{{WA|Olá! Gostaria de saber mais sobre os produtos LIMPLEV.}}" target="_blank" rel="noopener">
+          <svg aria-hidden="true" style="fill:currentColor"><use href="#i-wa"/></svg>Chamar no WhatsApp
+        </a>
+      </div>
+    </div>
+    <ul class="info rv">
+      <li>
+        <i><svg class="fill" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg></i>
+        <div><span class="k">WhatsApp</span><a href="{{WA|Olá! Gostaria de saber mais sobre os produtos LIMPLEV.}}" target="_blank" rel="noopener">(14) 99757-1844</a></div>
+      </li>
+      <li>
+        <i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-insta"/></svg></i>
+        <div><span class="k">Instagram</span><a href="https://www.instagram.com/limplevlimpeza/" target="_blank" rel="noopener">@limplevlimpeza</a></div>
+      </li>
+      <li>
+        <i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-mail"/></svg></i>
+        <div><span class="k">E-mail</span><a href="mailto:lmlprodutosdelimpeza@gmail.com">lmlprodutosdelimpeza@gmail.com</a></div>
+      </li>
+      <li>
+        <i><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg></i>
+        <div>
+          <span class="k">Endereço</span>
+          <address>Rua Bernardino Landulfo, 415 — Vila Vilar<br>Ourinhos — SP</address>
+          <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Bernardino%20Landulfo%2C%20415%20-%20Vila%20Vilar%2C%20Ourinhos%20-%20SP" target="_blank" rel="noopener">Ver no mapa<svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><use href="#i-ext"/></svg></a>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="{{LOGO_SM}}" width="320" height="156" loading="lazy" decoding="async" alt="LIMPLEV">
+        <p>Produtos de limpeza em Ourinhos/SP. LIMPLEV 3 em 1 para pisos, pedras e telhados.</p>
+      </div>
+      <nav aria-label="Rodapé">
+        <h3>Navegue</h3>
+        <ul>
+          <li><a href="#produto">Produto</a></li>
+          <li><a href="#aplicacoes">Aplicações</a></li>
+          <li><a href="#antes-e-depois">Antes e depois</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li><a href="{{WA|Olá! Gostaria de saber mais sobre os produtos LIMPLEV.}}" target="_blank" rel="noopener">WhatsApp (14) 99757-1844</a></li>
+          <li><a href="https://www.instagram.com/limplevlimpeza/" target="_blank" rel="noopener">Instagram @limplevlimpeza</a></li>
+          <li><a href="mailto:lmlprodutosdelimpeza@gmail.com">lmlprodutosdelimpeza@gmail.com</a></li>
+          <li><address>Rua Bernardino Landulfo, 415 — Vila Vilar, Ourinhos — SP</address></li>
+        </ul>
+      </div>
+      <div>
+        <a class="btn btn-yellow" href="{{WA|Olá! Gostaria de fazer um pedido dos produtos LIMPLEV.}}" target="_blank" rel="noopener">
+          <svg aria-hidden="true" style="fill:currentColor"><use href="#i-wa"/></svg>Fazer pedido
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="ano">2026</span> LIMPLEV. Todos os direitos reservados.</span>
+      <span>Ourinhos — SP</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" href="{{WA|Olá! Gostaria de saber mais sobre os produtos LIMPLEV.}}" target="_blank" rel="noopener" aria-label="Conversar com a LIMPLEV no WhatsApp">
+  <span class="bubble" aria-hidden="true">Fale com a gente</span>
+  <span class="dot"><svg aria-hidden="true"><use href="#i-wa"/></svg></span>
+</a>
+
+<script>
+(function(){
+  var root=document.documentElement; root.classList.add('js');
+  document.querySelectorAll('img[data-from]').forEach(function(img){var o=document.querySelector(img.getAttribute('data-from'));if(o)img.src=o.currentSrc||o.src;});
+  var WA='https://wa.me/5514997571844?text=';
+
+  // menu mobile
+  var btn=document.querySelector('.menu-btn'), nav=document.getElementById('menu');
+  function setMenu(open){nav.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Fechar menu':'Abrir menu');}
+  btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true');});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+
+  // sombra do cabeçalho
+  var header=document.querySelector('.site-header');
+  function onScroll(){header.classList.toggle('is-scrolled',window.scrollY>8);}
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+
+  // escolha da embalagem -> mensagem do WhatsApp + foto + modelo 3D
+  var cta=document.getElementById('cta-produto'), hint=document.getElementById('cta-hint');
+  var stage=document.getElementById('stage'), note=document.getElementById('photo-note');
+  var current='5', viewer=null;
+  function updateNote(){
+    var litros=current==='2'?'2 litros':'5 litros';
+    note.textContent=stage.classList.contains('is-3d')?('Modelo 3D ilustrativo · '+litros):('Na foto: embalagem de '+litros);
+  }
+  document.querySelectorAll('input[name="embalagem"]').forEach(function(r){
+    r.addEventListener('change',function(){
+      var size=r.value; current=size.charAt(0);
+      cta.href=WA+encodeURIComponent('Olá! Tenho interesse no LIMPLEV 3 em 1 na embalagem de '+size+'. Pode me passar mais informações?');
+      hint.innerHTML='Abre o WhatsApp da LIMPLEV com a embalagem de <b>'+size+'</b> já na mensagem.';
+      stage.querySelectorAll('.stage-img').forEach(function(img){img.hidden=img.getAttribute('data-size')!==current;});
+      if(viewer) viewer.show(current);
+      updateNote();
+    });
+  });
+
+  // ---------- embalagem em 3D (360°) ----------
+  var MODELS={{MODELS}};
+  var TEX={"2":"{{TEX2}}","5":"{{TEX5}}"};
+  var THREE_SRC="{{THREE_SRC}}";
+  var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function loadThree(cb){
+    if(window.THREE) return cb();
+    var sc=document.createElement('script'); sc.src=THREE_SRC; sc.async=true;
+    sc.onload=cb; (document.head||document.body).appendChild(sc);
+  }
+
+  function smoothNormals(T,geo,cosT){
+    var P=geo.attributes.position.array, n=P.length/3, F=new Float32Array(n*3);
+    var a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),ab=new T.Vector3(),cb=new T.Vector3();
+    for(var i=0;i<n;i+=3){
+      a.fromArray(P,i*3); b.fromArray(P,i*3+3); c.fromArray(P,i*3+6);
+      cb.subVectors(c,b); ab.subVectors(a,b); cb.cross(ab);
+      for(var j=0;j<3;j++){F[(i+j)*3]=cb.x;F[(i+j)*3+1]=cb.y;F[(i+j)*3+2]=cb.z;}
+    }
+    var buckets={};
+    for(i=0;i<n;i++){
+      var key=Math.round(P[i*3]*4)+'_'+Math.round(P[i*3+1]*4)+'_'+Math.round(P[i*3+2]*4);
+      (buckets[key]||(buckets[key]=[])).push(i);
+    }
+    var N=new Float32Array(n*3), v=new T.Vector3(), w=new T.Vector3(), sum=new T.Vector3();
+    Object.keys(buckets).forEach(function(k){
+      var ids=buckets[k];
+      ids.forEach(function(id){
+        v.fromArray(F,id*3); var lv=v.length(); if(lv>0) v.divideScalar(lv);
+        sum.set(0,0,0);
+        ids.forEach(function(o){w.fromArray(F,o*3); var lw=w.length(); if(lw>0 && w.dot(v)/lw>=cosT) sum.add(w);});
+        if(sum.lengthSq()===0) sum.copy(v); sum.normalize();
+        N[id*3]=sum.x;N[id*3+1]=sum.y;N[id*3+2]=sum.z;
+      });
+    });
+    geo.setAttribute('normal',new T.BufferAttribute(N,3));
+  }
+
+  // UV por projeção frontal (a foto real cobre a frente) e verso em plástico liso
+  // frontOnly: só as faces voltadas para a frente recebem a foto; laterais e verso ficam em plástico liso
+  function planar(T,geo,d,frontOnly){
+    if(geo.index) geo=geo.toNonIndexed();
+    var P=geo.attributes.position.array, Nn=geo.attributes.normal.array, n=P.length/3;
+    var front=[], back=[];
+    for(var i=0;i<n;i+=3){ var nz=(Nn[i*3+2]+Nn[i*3+5]+Nn[i*3+8])/3; (!frontOnly||nz>0.72?front:back).push(i); }
+    var order=front.concat(back), np=new Float32Array(n*3), nn=new Float32Array(n*3), uv=new Float32Array(n*2), k=0;
+    order.forEach(function(i){ for(var j=0;j<3;j++){ var s=(i+j)*3,t=k*3;
+      np[t]=P[s];np[t+1]=P[s+1];np[t+2]=P[s+2]; nn[t]=Nn[s];nn[t+1]=Nn[s+1];nn[t+2]=Nn[s+2];
+      uv[k*2]=(P[s]+d.W/2)/d.W; uv[k*2+1]=(P[s+1]+d.H/2)/d.H; k++; } });
+    var g=new T.BufferGeometry();
+    g.setAttribute('position',new T.BufferAttribute(np,3)); g.setAttribute('normal',new T.BufferAttribute(nn,3)); g.setAttribute('uv',new T.BufferAttribute(uv,2));
+    g.addGroup(0,front.length*3,0); g.addGroup(front.length*3,back.length*3,1);
+    return g;
+  }
+
+  function buildPack(T,d,tex,bev){
+    var W=d.W,H=d.H, group=new T.Group();
+    var front=new T.MeshPhongMaterial({map:tex,shininess:30,specular:0x101010});
+    var back=new T.MeshPhongMaterial({color:d.plastic,shininess:30,specular:0x101010});
+    var capMat=new T.MeshPhongMaterial({color:d.capColor||d.plastic,shininess:30,specular:0x101010});
+    function pts(arr){return arr.map(function(p){return new T.Vector2(p[0]-W/2,H/2-p[1]);});}
+    function shape(part){var sh=new T.Shape(pts(part.outer)); part.holes.forEach(function(h){sh.holes.push(new T.Path(pts(h)));}); return sh;}
+    function slab(part,depth,b){
+      var core=Math.max(2,depth-2*b.t);
+      var geo=new T.ExtrudeGeometry(shape(part),{depth:core,bevelEnabled:true,bevelThickness:b.t,bevelSize:b.s,bevelOffset:-b.s,bevelSegments:b.n,steps:1,curveSegments:6});
+      geo.translate(0,0,-core/2);
+      smoothNormals(T,geo,Math.cos(62*Math.PI/180));
+      return new T.Mesh(planar(T,geo,d,true),[front,back]);
+    }
+    group.add(slab(d.body,d.bodyDepth,bev.body));
+    group.add(slab(d.top,d.topDepth,bev.top));
+    d.cap.forEach(function(c){
+      var r=(c.x1-c.x0)/2, h=c.bottom-c.top;
+      var geo=new T.CylinderGeometry(r*0.985,r,h,56,1,false);
+      geo.translate((c.x0+c.x1)/2-W/2,H/2-(c.top+c.bottom)/2,0);
+      group.add(new T.Mesh(planar(T,geo,d,false),[capMat,capMat]));
+    });
+    group.scale.setScalar(1/H);
+    return group;
+  }
+
+  function Viewer(T){
+    var canvas=document.getElementById('c3d');
+    var renderer=new T.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,powerPreference:'low-power'});
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+    var scene=new T.Scene(), cam=new T.PerspectiveCamera(22,1,0.1,50);
+    cam.position.set(0,0.2,3.35); cam.lookAt(0,0.01,0);
+    // luz suave e neutra: frente (foto) e laterais (plástico) ficam com o mesmo tom em qualquer ângulo
+    scene.add(new T.AmbientLight(0xffffff,0.72));
+    var key=new T.DirectionalLight(0xffffff,0.30); key.position.set(0.15,0.55,3); scene.add(key);
+    var top=new T.DirectionalLight(0xffffff,0.16); top.position.set(0,3,0.3); scene.add(top);
+    var rim=new T.DirectionalLight(0xffffff,0.10); rim.position.set(0,0.4,-3); scene.add(rim);
+    // sombra no chão
+    var sc=document.createElement('canvas'); sc.width=sc.height=128; var g=sc.getContext('2d');
+    var grd=g.createRadialGradient(64,64,2,64,64,64); grd.addColorStop(0,'rgba(4,10,70,.55)'); grd.addColorStop(1,'rgba(4,10,70,0)');
+    g.fillStyle=grd; g.fillRect(0,0,128,128);
+    var shadow=new T.Mesh(new T.PlaneGeometry(1.05,0.62),new T.MeshBasicMaterial({map:new T.CanvasTexture(sc),transparent:true,depthWrite:false}));
+    shadow.rotation.x=-Math.PI/2; shadow.position.y=-0.505; scene.add(shadow);
+
+    var pivot=new T.Group(); scene.add(pivot);
+    var packs={}, active=null, pop=1;
+    var BEV={
+      "5":{body:{t:22,s:14,n:5},top:{t:18,s:12,n:4}},
+      "2":{body:{t:62,s:26,n:7},top:{t:42,s:20,n:5}}
+    };
+    var loader=new T.TextureLoader(), pending=2;
+    ["2","5"].forEach(function(k){
+      loader.load(TEX[k],function(tex){
+        tex.anisotropy=renderer.capabilities.getMaxAnisotropy();
+        var sc=MODELS[k].W/(k==='2'?352:507), bv={};
+        Object.keys(BEV[k]).forEach(function(p){var o=BEV[k][p];bv[p]={t:o.t*sc,s:o.s*sc,n:o.n};});
+        packs[k]=buildPack(T,MODELS[k],tex,bv);
+        packs[k].visible=false; pivot.add(packs[k]);
+        if(--pending===0){ show(current); stage.classList.add('is-3d'); updateNote(); }
+      });
+    });
+    function show(k){ if(!packs[k]) return; for(var p in packs) packs[p].visible=(p===k); active=packs[k]; pop=0; }
+
+    // arrastar para girar + giro automático
+    var angle=-0.5, vel=0, dragging=false, lastX=0, idleAt=0;
+    canvas.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;vel=0;try{canvas.setPointerCapture(e.pointerId);}catch(_){}});
+    canvas.addEventListener('pointermove',function(e){if(!dragging)return;var dx=e.clientX-lastX;lastX=e.clientX;angle+=dx*0.012;vel=dx*0.012;});
+    function up(){if(dragging){dragging=false;idleAt=performance.now();}}
+    canvas.addEventListener('pointerup',up); canvas.addEventListener('pointercancel',up);
+    canvas.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){angle-=0.35;idleAt=performance.now();e.preventDefault();}if(e.key==='ArrowRight'){angle+=0.35;idleAt=performance.now();e.preventDefault();}});
+
+    function resize(){var w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+    resize(); if('ResizeObserver' in window) new ResizeObserver(resize).observe(stage); else window.addEventListener('resize',resize);
+
+    var running=false, last=0;
+    function frame(t){
+      if(!running) return;
+      var dt=Math.min(0.05,(t-(last||t))/1000); last=t;
+      if(!dragging){
+        if(Math.abs(vel)>0.0005){angle+=vel;vel*=0.93;}
+        else if(!reduceMotion && t-idleAt>1200){angle+=dt*0.6;}
+      }
+      pivot.rotation.y=angle;
+      pivot.position.y=reduceMotion?0:Math.sin(t/1000*1.3)*0.012;
+      if(pop<1){pop=Math.min(1,pop+dt*3.2);var e=1-Math.pow(1-pop,3);pivot.scale.setScalar(0.86+0.14*e);}
+      renderer.render(scene,cam);
+      requestAnimationFrame(frame);
+    }
+    function start(){if(running)return;running=true;last=0;requestAnimationFrame(frame);}
+    function stop(){running=false;}
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){en[0].isIntersecting?start():stop();},{threshold:0.05}).observe(stage);
+    } else start();
+    return {show:show};
+  }
+
+  function canWebGL(){try{var c=document.createElement('canvas');return !!(window.WebGLRenderingContext&&(c.getContext('webgl')||c.getContext('experimental-webgl')));}catch(e){return false;}}
+  if(canWebGL()){
+    var boot=function(){loadThree(function(){try{viewer=Viewer(window.THREE);}catch(e){/* mantém a foto */}});};
+    if('IntersectionObserver' in window){
+      var bio=new IntersectionObserver(function(en){if(en[0].isIntersecting){bio.disconnect();boot();}},{rootMargin:'600px 0px'});
+      bio.observe(stage);
+    } else boot();
+  }
+
+  // ano atual
+  var ano=document.getElementById('ano'); if(ano) ano.textContent=new Date().getFullYear();
+
+  // revelar ao rolar: só o que está abaixo da dobra, e sempre a partir de um estado visível
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var vh=window.innerHeight;
+    var els=[].slice.call(document.querySelectorAll('.rv')).filter(function(el){return el.getBoundingClientRect().top>vh*0.92;});
+    els.forEach(function(el){el.classList.add('pre');});
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.remove('pre');io.unobserve(en.target);}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:0.08});
+    els.forEach(function(el){io.observe(el);});
+  }
+})();
+</script>
